@@ -1,0 +1,32 @@
+# Docker Compose for SQL Server + .NET 9 API
+#
+# Notes:
+# - Ensure you have a Dockerfile for your .NET 9 service at: ./microservices/Dockerfile
+#   Example base images: mcr.microsoft.com/dotnet/aspnet:9.0 (runtime) and
+#   mcr.microsoft.com/dotnet/sdk:9.0 (build stage).
+# - Set SA_PASSWORD and DATABASE_NAME via .env or your shell. Defaults are provided for dev only.
+# - Connection string uses TrustServerCertificate=true for local dev; review for production.
+
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    platform: "linux/amd64"
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_PID=Developer
+      - SA_PASSWORD=MyPassword123SA
+    ports:
+      - "1433:1433"
+    volumes:
+      - ./database:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools/bin/sqlcmd -S localhost -U SA -P \"$SA_PASSWORD\" -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 15s
+
+volumes:
+  mssql-data:
+    driver: local

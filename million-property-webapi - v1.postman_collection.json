@@ -1,0 +1,1201 @@
+{
+	"info": {
+		"_postman_id": "e2c4ee15-45f9-499a-8ec5-b8d9a61b0d14",
+		"name": "million-property-webapi | v1",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "1875221"
+	},
+	"item": [
+		{
+			"name": "api",
+			"item": [
+				{
+					"name": "properties",
+					"item": [
+						{
+							"name": "owners",
+							"item": [
+								{
+									"name": "{ownerId}",
+									"item": [
+										{
+											"name": "Get All Properties By Owner",
+											"request": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/properties/owners/:ownerId",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"properties",
+														"owners",
+														":ownerId"
+													],
+													"variable": [
+														{
+															"key": "ownerId",
+															"value": "{{uuid}}",
+															"description": "(Required) "
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "OK",
+													"originalRequest": {
+														"method": "GET",
+														"header": [
+															{
+																"key": "Accept",
+																"value": "application/json"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/api/properties/owners/:ownerId",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"properties",
+																"owners",
+																":ownerId"
+															],
+															"variable": [
+																{
+																	"key": "ownerId"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"name\": \"<string>\",\n      \"address\": \"<string>\",\n      \"price\": \"<double>\",\n      \"currency\": \"<string>\",\n      \"codeInternal\": \"<string>\",\n      \"year\": \"<integer>\",\n      \"ownerId\": \"<uuid>\",\n      \"images\": [\n        {\n          \"id\": \"<uuid>\",\n          \"file\": \"<string>\",\n          \"enabled\": \"<boolean>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"file\": \"<string>\",\n          \"enabled\": \"<boolean>\"\n        }\n      ]\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"name\": \"<string>\",\n      \"address\": \"<string>\",\n      \"price\": \"<double>\",\n      \"currency\": \"<string>\",\n      \"codeInternal\": \"<string>\",\n      \"year\": \"<integer>\",\n      \"ownerId\": \"<uuid>\",\n      \"images\": [\n        {\n          \"id\": \"<uuid>\",\n          \"file\": \"<string>\",\n          \"enabled\": \"<boolean>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"file\": \"<string>\",\n          \"enabled\": \"<boolean>\"\n        }\n      ]\n    }\n  ],\n  \"succeeded\": \"<boolean>\",\n  \"errors\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"message\": \"<string>\"\n}"
+												},
+												{
+													"name": "Bad Request",
+													"originalRequest": {
+														"method": "GET",
+														"header": [
+															{
+																"key": "Accept",
+																"value": "application/json"
+															}
+														],
+														"url": {
+															"raw": "{{baseUrl}}/api/properties/owners/:ownerId",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"properties",
+																"owners",
+																":ownerId"
+															],
+															"variable": [
+																{
+																	"key": "ownerId"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "<string>"
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "GET",
+														"header": [],
+														"url": {
+															"raw": "{{baseUrl}}/api/properties/owners/:ownerId",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"properties",
+																"owners",
+																":ownerId"
+															],
+															"variable": [
+																{
+																	"key": "ownerId"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "{propertyId}",
+							"item": [
+								{
+									"name": "images",
+									"item": [
+										{
+											"name": "Add Images To Property",
+											"request": {
+												"method": "POST",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "[\n  {\n    \"file\": \"imagen1\",\n    \"enabled\": true\n  },\n  {\n    \"file\": \"imagen2\",\n    \"enabled\": true\n  }\n]",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/properties/:propertyId/images",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"properties",
+														":propertyId",
+														"images"
+													],
+													"variable": [
+														{
+															"key": "propertyId",
+															"value": "{{propertyId}}",
+															"description": "(Required) "
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "OK",
+													"originalRequest": {
+														"method": "POST",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "[\n  {\n    \"id\": \"<uuid>\",\n    \"file\": \"<string>\",\n    \"enabled\": \"<boolean>\"\n  },\n  {\n    \"id\": \"<uuid>\",\n    \"file\": \"<string>\",\n    \"enabled\": \"<boolean>\"\n  }\n]",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/api/properties/:propertyId/images",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"properties",
+																":propertyId",
+																"images"
+															],
+															"variable": [
+																{
+																	"key": "propertyId"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"data\": {\n    \"id\": \"<uuid>\",\n    \"name\": \"<string>\",\n    \"address\": \"<string>\",\n    \"price\": \"<double>\",\n    \"currency\": \"<string>\",\n    \"codeInternal\": \"<string>\",\n    \"year\": \"<integer>\",\n    \"ownerId\": \"<uuid>\",\n    \"images\": [\n      {\n        \"id\": \"<uuid>\",\n        \"file\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"file\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      }\n    ]\n  },\n  \"succeeded\": \"<boolean>\",\n  \"errors\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"message\": \"<string>\"\n}"
+												},
+												{
+													"name": "Bad Request",
+													"originalRequest": {
+														"method": "POST",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "[\n  {\n    \"id\": \"<uuid>\",\n    \"file\": \"<string>\",\n    \"enabled\": \"<boolean>\"\n  },\n  {\n    \"id\": \"<uuid>\",\n    \"file\": \"<string>\",\n    \"enabled\": \"<boolean>\"\n  }\n]",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/api/properties/:propertyId/images",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"properties",
+																":propertyId",
+																"images"
+															],
+															"variable": [
+																{
+																	"key": "propertyId"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "<string>"
+												},
+												{
+													"name": "Not Found",
+													"originalRequest": {
+														"method": "POST",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "[\n  {\n    \"id\": \"<uuid>\",\n    \"file\": \"<string>\",\n    \"enabled\": \"<boolean>\"\n  },\n  {\n    \"id\": \"<uuid>\",\n    \"file\": \"<string>\",\n    \"enabled\": \"<boolean>\"\n  }\n]",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/api/properties/:propertyId/images",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"properties",
+																":propertyId",
+																"images"
+															],
+															"variable": [
+																{
+																	"key": "propertyId"
+																}
+															]
+														}
+													},
+													"status": "Not Found",
+													"code": 404,
+													"_postman_previewlanguage": "text",
+													"header": [],
+													"cookie": [],
+													"body": ""
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "price",
+									"item": [
+										{
+											"name": "Change Property Price",
+											"request": {
+												"method": "PATCH",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"price\": \"2000\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/properties/:propertyId/price",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"properties",
+														":propertyId",
+														"price"
+													],
+													"variable": [
+														{
+															"key": "propertyId",
+															"value": "{{propertyId}}",
+															"description": "(Required) "
+														}
+													]
+												}
+											},
+											"response": [
+												{
+													"name": "OK",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"price\": \"<double>\",\n  \"currency\": \"<string>\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/api/properties/:propertyId/price",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"properties",
+																":propertyId",
+																"price"
+															],
+															"variable": [
+																{
+																	"key": "propertyId"
+																}
+															]
+														}
+													},
+													"status": "OK",
+													"code": 200,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "{\n  \"data\": {\n    \"id\": \"<uuid>\",\n    \"name\": \"<string>\",\n    \"address\": \"<string>\",\n    \"price\": \"<double>\",\n    \"currency\": \"<string>\",\n    \"codeInternal\": \"<string>\",\n    \"year\": \"<integer>\",\n    \"ownerId\": \"<uuid>\",\n    \"images\": [\n      {\n        \"id\": \"<uuid>\",\n        \"file\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"file\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      }\n    ]\n  },\n  \"succeeded\": \"<boolean>\",\n  \"errors\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"message\": \"<string>\"\n}"
+												},
+												{
+													"name": "Bad Request",
+													"originalRequest": {
+														"method": "PATCH",
+														"header": [
+															{
+																"key": "Content-Type",
+																"value": "application/json"
+															},
+															{
+																"key": "Accept",
+																"value": "application/json"
+															}
+														],
+														"body": {
+															"mode": "raw",
+															"raw": "{\n  \"price\": \"<double>\",\n  \"currency\": \"<string>\"\n}",
+															"options": {
+																"raw": {
+																	"headerFamily": "json",
+																	"language": "json"
+																}
+															}
+														},
+														"url": {
+															"raw": "{{baseUrl}}/api/properties/:propertyId/price",
+															"host": [
+																"{{baseUrl}}"
+															],
+															"path": [
+																"api",
+																"properties",
+																":propertyId",
+																"price"
+															],
+															"variable": [
+																{
+																	"key": "propertyId"
+																}
+															]
+														}
+													},
+													"status": "Bad Request",
+													"code": 400,
+													"_postman_previewlanguage": "json",
+													"header": [
+														{
+															"key": "Content-Type",
+															"value": "application/json"
+														}
+													],
+													"cookie": [],
+													"body": "<string>"
+												}
+											]
+										}
+									]
+								},
+								{
+									"name": "Update Property",
+									"request": {
+										"method": "PUT",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"name\": \"<string>\",\n  \"address\": \"<string>\",\n  \"year\": \"<integer>\",\n  \"ownerId\": \"<uuid>\",\n  \"codeInternal\": \"<string>\",\n  \"price\": \"<double>\",\n  \"currency\": \"<string>\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/api/properties/:propertyId",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"properties",
+												":propertyId"
+											],
+											"variable": [
+												{
+													"key": "propertyId",
+													"value": "<uuid>",
+													"description": "(Required) "
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "OK",
+											"originalRequest": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"name\": \"<string>\",\n  \"address\": \"<string>\",\n  \"year\": \"<integer>\",\n  \"ownerId\": \"<uuid>\",\n  \"codeInternal\": \"<string>\",\n  \"price\": \"<double>\",\n  \"currency\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/properties/:propertyId",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"properties",
+														":propertyId"
+													],
+													"variable": [
+														{
+															"key": "propertyId"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": {\n    \"id\": \"<uuid>\",\n    \"name\": \"<string>\",\n    \"address\": \"<string>\",\n    \"price\": \"<double>\",\n    \"currency\": \"<string>\",\n    \"codeInternal\": \"<string>\",\n    \"year\": \"<integer>\",\n    \"ownerId\": \"<uuid>\",\n    \"images\": [\n      {\n        \"id\": \"<uuid>\",\n        \"file\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"file\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      }\n    ]\n  },\n  \"succeeded\": \"<boolean>\",\n  \"errors\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request",
+											"originalRequest": {
+												"method": "PUT",
+												"header": [
+													{
+														"key": "Content-Type",
+														"value": "application/json"
+													},
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"body": {
+													"mode": "raw",
+													"raw": "{\n  \"name\": \"<string>\",\n  \"address\": \"<string>\",\n  \"year\": \"<integer>\",\n  \"ownerId\": \"<uuid>\",\n  \"codeInternal\": \"<string>\",\n  \"price\": \"<double>\",\n  \"currency\": \"<string>\"\n}",
+													"options": {
+														"raw": {
+															"headerFamily": "json",
+															"language": "json"
+														}
+													}
+												},
+												"url": {
+													"raw": "{{baseUrl}}/api/properties/:propertyId",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"properties",
+														":propertyId"
+													],
+													"variable": [
+														{
+															"key": "propertyId"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "<string>"
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "search",
+							"item": [
+								{
+									"name": "Search Properties",
+									"request": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/api/properties/search?Name=<string>&Address=<string>&CodeInternal=<string>&Year=<integer>&YearFrom=<integer>&YearTo=<integer>&PriceMin=<double>&PriceMax=<double>&OwnerId=<uuid>&Skip=<integer>&Take=<integer>",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"properties",
+												"search"
+											],
+											"query": [
+												{
+													"key": "Name",
+													"value": "<string>"
+												},
+												{
+													"key": "Address",
+													"value": "<string>"
+												},
+												{
+													"key": "CodeInternal",
+													"value": "<string>"
+												},
+												{
+													"key": "Year",
+													"value": "<integer>"
+												},
+												{
+													"key": "YearFrom",
+													"value": "<integer>"
+												},
+												{
+													"key": "YearTo",
+													"value": "<integer>"
+												},
+												{
+													"key": "PriceMin",
+													"value": "<double>"
+												},
+												{
+													"key": "PriceMax",
+													"value": "<double>"
+												},
+												{
+													"key": "OwnerId",
+													"value": "<uuid>"
+												},
+												{
+													"key": "Skip",
+													"value": "<integer>"
+												},
+												{
+													"key": "Take",
+													"value": "<integer>"
+												}
+											]
+										}
+									},
+									"response": [
+										{
+											"name": "OK",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/properties/search?Name=<string>&Address=<string>&CodeInternal=<string>&Year=<integer>&YearFrom=<integer>&YearTo=<integer>&PriceMin=<double>&PriceMax=<double>&OwnerId=<uuid>&Skip=<integer>&Take=<integer>",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"properties",
+														"search"
+													],
+													"query": [
+														{
+															"key": "Name",
+															"value": "<string>"
+														},
+														{
+															"key": "Address",
+															"value": "<string>"
+														},
+														{
+															"key": "CodeInternal",
+															"value": "<string>"
+														},
+														{
+															"key": "Year",
+															"value": "<integer>"
+														},
+														{
+															"key": "YearFrom",
+															"value": "<integer>"
+														},
+														{
+															"key": "YearTo",
+															"value": "<integer>"
+														},
+														{
+															"key": "PriceMin",
+															"value": "<double>"
+														},
+														{
+															"key": "PriceMax",
+															"value": "<double>"
+														},
+														{
+															"key": "OwnerId",
+															"value": "<uuid>"
+														},
+														{
+															"key": "Skip",
+															"value": "<integer>"
+														},
+														{
+															"key": "Take",
+															"value": "<integer>"
+														}
+													]
+												}
+											},
+											"status": "OK",
+											"code": 200,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "{\n  \"data\": [\n    {\n      \"id\": \"<uuid>\",\n      \"name\": \"<string>\",\n      \"address\": \"<string>\",\n      \"price\": \"<double>\",\n      \"currency\": \"<string>\",\n      \"codeInternal\": \"<string>\",\n      \"year\": \"<integer>\",\n      \"ownerId\": \"<uuid>\",\n      \"images\": [\n        {\n          \"id\": \"<uuid>\",\n          \"file\": \"<string>\",\n          \"enabled\": \"<boolean>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"file\": \"<string>\",\n          \"enabled\": \"<boolean>\"\n        }\n      ]\n    },\n    {\n      \"id\": \"<uuid>\",\n      \"name\": \"<string>\",\n      \"address\": \"<string>\",\n      \"price\": \"<double>\",\n      \"currency\": \"<string>\",\n      \"codeInternal\": \"<string>\",\n      \"year\": \"<integer>\",\n      \"ownerId\": \"<uuid>\",\n      \"images\": [\n        {\n          \"id\": \"<uuid>\",\n          \"file\": \"<string>\",\n          \"enabled\": \"<boolean>\"\n        },\n        {\n          \"id\": \"<uuid>\",\n          \"file\": \"<string>\",\n          \"enabled\": \"<boolean>\"\n        }\n      ]\n    }\n  ],\n  \"succeeded\": \"<boolean>\",\n  \"errors\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"message\": \"<string>\"\n}"
+										},
+										{
+											"name": "Bad Request",
+											"originalRequest": {
+												"method": "GET",
+												"header": [
+													{
+														"key": "Accept",
+														"value": "application/json"
+													}
+												],
+												"url": {
+													"raw": "{{baseUrl}}/api/properties/search?Name=<string>&Address=<string>&CodeInternal=<string>&Year=<integer>&YearFrom=<integer>&YearTo=<integer>&PriceMin=<double>&PriceMax=<double>&OwnerId=<uuid>&Skip=<integer>&Take=<integer>",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"properties",
+														"search"
+													],
+													"query": [
+														{
+															"key": "Name",
+															"value": "<string>"
+														},
+														{
+															"key": "Address",
+															"value": "<string>"
+														},
+														{
+															"key": "CodeInternal",
+															"value": "<string>"
+														},
+														{
+															"key": "Year",
+															"value": "<integer>"
+														},
+														{
+															"key": "YearFrom",
+															"value": "<integer>"
+														},
+														{
+															"key": "YearTo",
+															"value": "<integer>"
+														},
+														{
+															"key": "PriceMin",
+															"value": "<double>"
+														},
+														{
+															"key": "PriceMax",
+															"value": "<double>"
+														},
+														{
+															"key": "OwnerId",
+															"value": "<uuid>"
+														},
+														{
+															"key": "Skip",
+															"value": "<integer>"
+														},
+														{
+															"key": "Take",
+															"value": "<integer>"
+														}
+													]
+												}
+											},
+											"status": "Bad Request",
+											"code": 400,
+											"_postman_previewlanguage": "json",
+											"header": [
+												{
+													"key": "Content-Type",
+													"value": "application/json"
+												}
+											],
+											"cookie": [],
+											"body": "<string>"
+										},
+										{
+											"name": "Not Found",
+											"originalRequest": {
+												"method": "GET",
+												"header": [],
+												"url": {
+													"raw": "{{baseUrl}}/api/properties/search?Name=<string>&Address=<string>&CodeInternal=<string>&Year=<integer>&YearFrom=<integer>&YearTo=<integer>&PriceMin=<double>&PriceMax=<double>&OwnerId=<uuid>&Skip=<integer>&Take=<integer>",
+													"host": [
+														"{{baseUrl}}"
+													],
+													"path": [
+														"api",
+														"properties",
+														"search"
+													],
+													"query": [
+														{
+															"key": "Name",
+															"value": "<string>"
+														},
+														{
+															"key": "Address",
+															"value": "<string>"
+														},
+														{
+															"key": "CodeInternal",
+															"value": "<string>"
+														},
+														{
+															"key": "Year",
+															"value": "<integer>"
+														},
+														{
+															"key": "YearFrom",
+															"value": "<integer>"
+														},
+														{
+															"key": "YearTo",
+															"value": "<integer>"
+														},
+														{
+															"key": "PriceMin",
+															"value": "<double>"
+														},
+														{
+															"key": "PriceMax",
+															"value": "<double>"
+														},
+														{
+															"key": "OwnerId",
+															"value": "<uuid>"
+														},
+														{
+															"key": "Skip",
+															"value": "<integer>"
+														},
+														{
+															"key": "Take",
+															"value": "<integer>"
+														}
+													]
+												}
+											},
+											"status": "Not Found",
+											"code": 404,
+											"_postman_previewlanguage": "text",
+											"header": [],
+											"cookie": [],
+											"body": ""
+										}
+									]
+								}
+							]
+						},
+						{
+							"name": "Create Property",
+							"request": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									},
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n  \"name\": \"<string>\",\n  \"address\": \"<string>\",\n  \"price\": \"<double>\",\n  \"currency\": \"<string>\",\n  \"codeInternal\": \"<string>\",\n  \"year\": \"<integer>\",\n  \"ownerId\": \"<uuid>\"\n}",
+									"options": {
+										"raw": {
+											"headerFamily": "json",
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{baseUrl}}/api/properties",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"properties"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "Created",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"name\": \"<string>\",\n  \"address\": \"<string>\",\n  \"price\": \"<double>\",\n  \"currency\": \"<string>\",\n  \"codeInternal\": \"<string>\",\n  \"year\": \"<integer>\",\n  \"ownerId\": \"<uuid>\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/api/properties",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"properties"
+											]
+										}
+									},
+									"status": "Created",
+									"code": 201,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"data\": {\n    \"id\": \"<uuid>\",\n    \"name\": \"<string>\",\n    \"address\": \"<string>\",\n    \"price\": \"<double>\",\n    \"currency\": \"<string>\",\n    \"codeInternal\": \"<string>\",\n    \"year\": \"<integer>\",\n    \"ownerId\": \"<uuid>\",\n    \"images\": [\n      {\n        \"id\": \"<uuid>\",\n        \"file\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"file\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      }\n    ]\n  },\n  \"succeeded\": \"<boolean>\",\n  \"errors\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"message\": \"<string>\"\n}"
+								},
+								{
+									"name": "Bad Request",
+									"originalRequest": {
+										"method": "POST",
+										"header": [
+											{
+												"key": "Content-Type",
+												"value": "application/json"
+											},
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"body": {
+											"mode": "raw",
+											"raw": "{\n  \"name\": \"<string>\",\n  \"address\": \"<string>\",\n  \"price\": \"<double>\",\n  \"currency\": \"<string>\",\n  \"codeInternal\": \"<string>\",\n  \"year\": \"<integer>\",\n  \"ownerId\": \"<uuid>\"\n}",
+											"options": {
+												"raw": {
+													"headerFamily": "json",
+													"language": "json"
+												}
+											}
+										},
+										"url": {
+											"raw": "{{baseUrl}}/api/properties",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"properties"
+											]
+										}
+									},
+									"status": "Bad Request",
+									"code": 400,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"data\": {\n    \"id\": \"<uuid>\",\n    \"name\": \"<string>\",\n    \"address\": \"<string>\",\n    \"price\": \"<double>\",\n    \"currency\": \"<string>\",\n    \"codeInternal\": \"<string>\",\n    \"year\": \"<integer>\",\n    \"ownerId\": \"<uuid>\",\n    \"images\": [\n      {\n        \"id\": \"<uuid>\",\n        \"file\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      },\n      {\n        \"id\": \"<uuid>\",\n        \"file\": \"<string>\",\n        \"enabled\": \"<boolean>\"\n      }\n    ]\n  },\n  \"succeeded\": \"<boolean>\",\n  \"errors\": [\n    \"<string>\",\n    \"<string>\"\n  ],\n  \"message\": \"<string>\"\n}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"name": "dummy",
+					"item": [
+						{
+							"name": "Get Dummy",
+							"request": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json"
+									}
+								],
+								"url": {
+									"raw": "{{baseUrl}}/api/dummy",
+									"host": [
+										"{{baseUrl}}"
+									],
+									"path": [
+										"api",
+										"dummy"
+									]
+								}
+							},
+							"response": [
+								{
+									"name": "OK",
+									"originalRequest": {
+										"method": "GET",
+										"header": [
+											{
+												"key": "Accept",
+												"value": "application/json"
+											}
+										],
+										"url": {
+											"raw": "{{baseUrl}}/api/dummy",
+											"host": [
+												"{{baseUrl}}"
+											],
+											"path": [
+												"api",
+												"dummy"
+											]
+										}
+									},
+									"status": "OK",
+									"code": 200,
+									"_postman_previewlanguage": "json",
+									"header": [
+										{
+											"key": "Content-Type",
+											"value": "application/json"
+										}
+									],
+									"cookie": [],
+									"body": "{\n  \"message\": \"<string>\"\n}"
+								}
+							]
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8081/"
+		}
+	]
+}

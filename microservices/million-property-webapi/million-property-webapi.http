@@ -1,0 +1,24 @@
+@million_property_webapi_HostAddress = http://localhost:8081
+
+GET {{million_property_webapi_HostAddress}}/api/dummy/
+Accept: application/json
+
+POST {{million_property_webapi_HostAddress}}/api/properties/
+Accept: application/json
+
+GET {{million_property_webapi_HostAddress}}/api/properties/owners/{ownerId}
+Accept: application/json
+
+POST {{million_property_webapi_HostAddress}}/api/properties/{propertyId}/images
+Accept: application/json
+
+PATH {{million_property_webapi_HostAddress}}/api/properties/{propertyId}/price
+Accept: application/json
+
+PUT {{million_property_webapi_HostAddress}}/api/properties/{propertyId}
+Accept: application/json
+
+GET {{million_property_webapi_HostAddress}}/api/properties/search
+Accept: application/json
+
+###
